@@ -51,7 +51,7 @@ The HUD calls the Anthropic usage API with your login token every 3 minutes to s
 </details>
 
 <details>
-<summary><b>🏮 Seollal, Korean Lunar New Year (<code>seollal</code>)</b></summary>
+<summary><b>🐑 Seollal, Korean Lunar New Year (<code>seollal</code>)</b></summary>
 
 ![Seollal theme](docs/seollal.webp)
 
