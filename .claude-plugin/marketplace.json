@@ -1,0 +1,14 @@
+{
+  "name": "herdr-themes",
+  "description": "herdr 앱 테마 플러그인",
+  "owner": {
+    "name": "jsy"
+  },
+  "plugins": [
+    {
+      "name": "herdr-themes",
+      "source": "./plugins/herdr-themes",
+      "description": "herdr 앱 테마 모음. /herdr-themes:setup <테마> 로 설치한다"
+    }
+  ]
+}
