@@ -4,7 +4,8 @@ Themes for the [herdr](https://herdr.dev) app, installed as a Claude Code plugin
 
 | Theme | Name | Install |
 |---|---|---|
-| [Christmas](#christmas) | `xmas` | `/herdr-themes:setup xmas` |
+| Christmas | `xmas` | `/herdr-themes:setup xmas` |
+| Seollal (Korean Lunar New Year) | `seollal` | `/herdr-themes:setup seollal` |
 
 Each theme adds its own layout and leaves the default `main` layout untouched. You can install several and switch between them with `Ctrl+Shift+L`.
 
@@ -20,7 +21,12 @@ You need [herdr](https://herdr.dev), [Claude Code](https://claude.com/claude-cod
 /reload-plugins
 ```
 
-## Christmas
+## Themes
+
+Click a theme to open or close its preview.
+
+<details open>
+<summary><b>🎄 Christmas (<code>xmas</code>)</b></summary>
 
 ![Christmas theme](docs/xmas.webp)
 
@@ -36,11 +42,35 @@ You need [herdr](https://herdr.dev), [Claude Code](https://claude.com/claude-cod
 
 Remove: `/herdr-themes:remove xmas`
 
-### Status line HUD (optional)
+**Status line HUD (optional)**
 
 `/herdr-themes:setup xmas statusline` also installs a Claude Code status line (model, effort, context, usage limits).
 
 The HUD calls the Anthropic usage API with your login token every 3 minutes to show per-model limits. To turn that off, set `SHOW_MODEL_LIMITS` to `false` in `~/.claude/statusline-xmas.js`.
+
+</details>
+
+<details>
+<summary><b>🏮 Seollal, Korean Lunar New Year (<code>seollal</code>)</b></summary>
+
+![Seollal theme](docs/seollal.webp)
+
+```
+/herdr-themes:setup seollal
+```
+
+- Snowy hanok village before dawn, falling snow
+- A string of cheongsachorong (red and blue silk lanterns) with flickering candles
+- Logo wearing a gat, CPU/MEM meters in the status bar
+- Sheep that run across the status bar, one per working agent (2027 is the Year of the Sheep)
+- Finished agent tasks pile up as lucky pouches; click one to jump to that agent
+- Seollal countdown
+
+The Changes panel is open by default. Click `Changes` at the top right to close it.
+
+Remove: `/herdr-themes:remove seollal`
+
+</details>
 
 ## Update
 
