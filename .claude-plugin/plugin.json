@@ -1,6 +1,6 @@
 {
   "name": "herdr-themes",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "license": "Apache-2.0",
   "description": "herdr 앱 테마 모음. /herdr-themes:setup <테마> 로 설치한다",
   "author": {
