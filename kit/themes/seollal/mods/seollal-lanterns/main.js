@@ -3,6 +3,8 @@ import { settings, window, checking, props, openOverlay, closeOverlay, shared, s
 
 // 청사초롱 사이 간격
 const GAP = 56;
+// 등마다 줄에서 늘어지는 길이 (칸 높이 22 = 1 + 최대 8 + 등 13)
+const DROPS = [1, 6, 3, 8, 0, 5, 2, 7];
 
 export default class SeollalLights extends View {
   init(_props, cx) {
@@ -16,11 +18,11 @@ export default class SeollalLights extends View {
   startFrontSnow(cx) {
     const COUNT = 24, BW = 22, BH = 192, TICK = 50;
     const z = () => settings().zoom || 1;
-    // 실제 창 크기: 작업 영역 폭 + 사이드바 폭, 사이드바 고정 칸(로고 46 + 등 14 + 아래 69) + 두 목록 높이
+    // 실제 창 크기: 작업 영역 폭 + 사이드바 폭, 사이드바 고정 칸(로고 46 + 등 22 + 아래 69) + 두 목록 높이
     const W = () => (this.rawW || 1600) + (shared("seollal.sideW") ?? 268 * z());
     const H = () => {
       const a = shared("seollal.h.spaces"), b = shared("seollal.h.agents");
-      return a && b ? (46 + 14 + 69) * z() + a + b : W() / 1.84;
+      return a && b ? (46 + 22 + 69) * z() + a + b : W() / 1.84;
     };
     const now = () => Date.now();
     this.flakes = Array.from({ length: COUNT }, () => ({
@@ -72,9 +74,14 @@ export default class SeollalLights extends View {
     const count = Math.max(4, Math.floor(this.width / GAP));
     const lanterns = [];
     for (let i = 0; i < count; i++) {
-      const part = (name) => image(`mods/seollal-lanterns/${name}.svg`).absolute().left(i * GAP + GAP / 2 - 5).top(1).w(10).h(13);
-      // 등은 그대로 두고 안쪽 촛불만 은은하게 흔들린다
-      lanterns.push(part("lantern"), part("lantern-glow").loop("opacity", { from: 0.25, to: 0.95, period: 1700 + (i % 5) * 430 }));
+      const x = i * GAP + GAP / 2, drop = DROPS[i % DROPS.length], period = 1300 + (i % 5) * 370;
+      const part = (name) => image(`mods/seollal-lanterns/${name}.svg`).absolute().left(x - 5).top(1 + drop).w(10).h(13);
+      // 등과 안쪽 촛불이 함께 깜빡인다. 등마다 주기가 달라 엇갈린다
+      lanterns.push(
+        div().absolute().left(x - 0.5).top(1).w(1).h(drop + 1).bg("#c9975a"),
+        part("lantern").loop("opacity", { from: 0.35, to: 1, period }),
+        part("lantern-glow").loop("opacity", { from: 0, to: 1, period }),
+      );
     }
     return div()
       .id("root")
