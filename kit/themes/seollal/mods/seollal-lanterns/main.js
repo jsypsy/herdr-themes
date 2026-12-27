@@ -36,6 +36,11 @@ export default class SeollalLights extends View {
     // 넘겨받는 순간 두 눈송이가 같은 자리에 있으므로 깜빡임도, 겹쳐 길어 보이는 것도 없다.
     const LEAD = 400, CLOSE_AFTER = 150;
     cx.timer.every(TICK, () => {
+      // 눈 끄기(사이드바 위 눈 결정 버튼): 눈송이 창은 스스로 닫힌다(seollal-flake). 다시 켜면 새 창으로 이어 내린다
+      if (shared("seollal.snow") === false) {
+        for (const f of this.flakes) { f.id = f.prevId = null; f.until = 0; }
+        return;
+      }
       if (window()?.visible === false) return;
       const t = now();
       for (const f of this.flakes) {

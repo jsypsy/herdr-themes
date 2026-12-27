@@ -1,5 +1,5 @@
 import { View, div, svg } from "gpui-kit";
-import { props, checking } from "herdr";
+import { props, checking, shared, closeOverlay } from "herdr";
 
 // 눈송이 하나. 작은 투명 오버레이 창 안에서 위에서 아래로 dist 만큼 내려온다.
 // 출발/도착을 실제 시각(startAt, startAt + dur)으로 받는다.
@@ -12,6 +12,11 @@ export default class SeollalFlake extends View {
 
   render() {
     const p = props() ?? {};
+    // 눈을 끄면 스스로 닫힌다. mod 가 다시 로드될 때 주인을 잃고 남은 창도 이때 함께 정리된다
+    if (shared("seollal.snow") === false) {
+      if (p.overlay) closeOverlay(p.overlay);
+      return div();
+    }
     const s = p.size ?? 5;
     const dist = p.dist ?? 30;
     const dur = Math.max(1, p.dur ?? 1000);

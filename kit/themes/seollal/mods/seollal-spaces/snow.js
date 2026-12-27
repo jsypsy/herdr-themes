@@ -1,6 +1,6 @@
 // 사이드바 목록 뒤에서 내리는 눈. 1초마다 목표 위치를 바꾸고 그 사이는 transition 으로 움직인다.
 import { div } from "gpui-kit";
-import { window, settings, setShared } from "herdr";
+import { window, settings, shared, setShared } from "herdr";
 
 const TICK = 1000;
 
@@ -19,7 +19,7 @@ export function snowInit(view, count, cx, sizeKey) {
   view.snow = s;
   view.snowSizeKey = sizeKey;
   cx.timer.every(TICK, (cx) => {
-    if (window()?.visible === false) return;
+    if (window()?.visible === false || shared("seollal.snow") === false) return;
     for (const f of s.flakes) {
       f.y += f.v;
       if (f.y > s.h) {
@@ -45,7 +45,7 @@ export function snowLayer(view) {
       if (view.snowSizeKey) setShared(view.snowSizeKey, size.height);
       cx.notify();
     })
-    .children(s.flakes.map((f, i) =>
+    .children((shared("seollal.snow") === false ? [] : s.flakes).map((f, i) =>
       div().id(`flake-${i}-${f.lap}`).absolute().left(f.x).top(f.y).size(f.size).rounded_full()
         .bg("#e8eefc").opacity(f.a)
         .transition("top", { duration: TICK, easing: "linear" })));
