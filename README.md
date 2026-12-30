@@ -29,6 +29,10 @@ You need [herdr](https://herdr.dev), [Claude Code](https://claude.com/claude-cod
 
 Then run the setup command of the theme you want.
 
+## Match Claude Code's side panel (optional)
+
+Claude Code paints its side panel (`/btw`, for example) solid gray, so it stands out against the herdr theme. Run `/theme` in Claude Code and pick **Herdr Night** to make it navy, matching both themes. The panel stays opaque: the background picture does not show through it.
+
 ## Update
 
 The theme files are copied into herdr's config folder, so updating the plugin alone does not change herdr. Update, restart Claude Code, then run setup again for each theme you use:

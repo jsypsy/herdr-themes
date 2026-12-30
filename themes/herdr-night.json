@@ -1,0 +1,7 @@
+{
+  "name": "Herdr Night",
+  "base": "dark",
+  "overrides": {
+    "composerSidebarBackground": "#0d1626"
+  }
+}
